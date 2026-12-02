@@ -161,6 +161,7 @@ dialog h2 {font-size:2.85rem; margin-bottom:13px}
   .hero {grid-template-columns:1fr 1fr}
   .hero-copy {padding:48px 28px 48px max(40px, calc((100vw - 1264px)/2))}
   .hero h1 {font-size:clamp(4.5rem,8.9vw,8.55rem)}
+  html[lang|=en] .hero h1 {line-height:.93}
   .hero-visual {aspect-ratio:auto; justify-self:end; align-self:center; width:min(calc(100% - 38px),620px); height:clamp(450px,48vw,650px); margin:22px clamp(19px,4.8vw,74px) 22px 0}
   .looks-grid {grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px}
   .editorial-grid,.split-page,.newsletter-grid,.form-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -232,8 +233,10 @@ dialog h2 {font-size:2.85rem; margin-bottom:13px}
   box-shadow:0 10px 24px #654b3d19;
   transform:translateY(-2px);
 }
-.service-image {aspect-ratio:1.52; overflow:hidden; background:var(--champagne)}
-.service-image img {object-position:center 34%}
+.service-image {position:relative; aspect-ratio:1.42; overflow:hidden; isolation:isolate; background:var(--espresso)}
+.service-image-backdrop {position:absolute; inset:0; opacity:.65; filter:blur(14px); transform:scale(1.16)}
+.service-image-backdrop img {object-position:center 38%}
+.service-image > img {position:relative; object-fit:contain; object-position:center}
 .service-card-copy {flex:1; display:flex; flex-direction:column; align-items:center; padding:12px 8px 13px}
 .service-card h3,.explore-card h3 {font-size:clamp(1.42rem,4.6vw,2.12rem); line-height:1}
 .service-card p,.explore-card p {margin:7px 0 11px; color:var(--muted); font-size:.78rem; line-height:1.45; text-wrap:pretty}
@@ -882,7 +885,7 @@ function subscription() {
 
 function serviceCards() {
   return `<div class="service-grid">${serviceCatalog.map(item => `<a class="service-card" href="${escape(siteLink('/servicios/' + item.slug))}">
-    <div class="service-image">${photo(item.image, '')}</div><div class="service-card-copy">
+    <div class="service-image"><div class="service-image-backdrop" aria-hidden="true">${photo(item.image, '')}</div>${photo(item.image, '')}</div><div class="service-card-copy">
       <h3>${t(item.title)}</h3><p>${t(item.summary)}</p><span class="card-action">${t('Ver detalles')}</span>
     </div>
   </a>`).join('')}</div>`;
