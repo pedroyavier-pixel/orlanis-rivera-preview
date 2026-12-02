@@ -312,6 +312,7 @@ dialog h2 {font-size:2.85rem; margin-bottom:13px}
 }
 
 .service-examples {margin-top:clamp(40px,7vw,78px)}
+.service-examples:first-child {margin-top:0}
 .examples-grid {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; width:min(100%,960px); margin-inline:auto}
 .example-card {display:flex; flex-direction:column; overflow:hidden; border:1px solid var(--line); border-radius:16px; background:#fffdf9; text-align:center}
 .example-image {aspect-ratio:4 / 3; overflow:hidden; background:var(--champagne)}
@@ -799,6 +800,7 @@ function routeOf(url) {
 }
 const route = routeOf(currentUrl);
 const activeService = route.startsWith('/servicios/') && serviceCatalog.find(item => route === '/servicios/' + item.slug);
+const bridalService = serviceCatalog.find(item => item.occasion === 'novia');
 const requestedService = serviceCatalog.find(item => item.slug === currentUrl.searchParams.get('service'));
 const asset = name => images[name] || '/assets/' + name + '.jpg';
 
@@ -947,8 +949,13 @@ function serviceDetails(item) {
         ${item.occasion === 'novia' ? link('Descubrir la experiencia','/novias') : ''}
       </div>
     </div>
-    <section class="service-examples" data-service="${item.slug}" aria-labelledby="example-heading">
-      <div class="center-head"><h2 id="example-heading">${t('Ideas para tu look')}</h2>
+    ${serviceExamples(item,booking)}
+  </section>`;
+}
+
+function serviceExamples(item, booking, heading = 'Ideas para tu look') {
+  return `<section class="service-examples" data-service="${item.slug}" aria-labelledby="example-heading">
+      <div class="center-head"><h2 id="example-heading">${t(heading)}</h2>
         <p>${t('Explora tres estilos y cuándo elegir cada uno.')}</p>
       </div>
       <div class="examples-grid">${item.examples.map(example => `<article class="example-card">
@@ -957,16 +964,14 @@ function serviceDetails(item) {
       </article>`).join('')}</div>
       <p class="image-note"><a href="https://www.pexels.com/license/">${t('Fotos de referencia de Pexels.')}</a></p>
       <div class="center-actions">${link('Reservar este servicio',booking,'button dark')}</div>
-    </section>
-  </section>`;
+    </section>`;
 }
 
 function bridal() {
   return `<section class="feature bridal-hero"><div class="feature-copy">
     <h1>${t("Tu día.<br><i>Tu esencia.</i>")}</h1><p>${t("Maquillaje y peinado para ti y tu séquito. Diseñemos un look que te haga sentir cómoda desde la primera foto hasta el último baile.")}</p>
     ${link('Solicitar cotización de novia','#cotizar','button ivory')}</div><div class="feature-image">${photo('bridal','Referencia editorial de maquillaje de novia',true)}</div></section>
-    <section class="wrap section-gap"><div class="section-head"><div><h2>${t("Tu look de <i>novia.</i>")}</h2></div></div>
-    <div class="looks-grid">${cards([looks[1],looks[0],looks[2]])}</div>${imageNote()}
+    <section class="wrap section-gap">${serviceExamples(bridalService,'#cotizar','Tu look de <i>novia.</i>')}
     <div class="info-panel"><h2>${t("Prueba de Novia")}</h2>
     <p>${t("En la prueba podemos probar los looks que quieras explorar y decidir el acabado, los tonos y la intensidad antes del día de la boda.")}</p></div>
     <div class="editorial-grid"><article><h3>${t("Videos para novias")}</h3><p>${t("Orlanis comparte cómo preparar un maquillaje duradero para tu boda en <em>En La Mañana</em>.")}</p>${link('Ver el video de novia',tutorials[0].url)}</article>
